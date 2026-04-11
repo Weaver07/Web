@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Free Ride Booking</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+
+<h2>Book a Ride</h2>
+
+<div id="map" style="height:400px;"></div>
+
+<form action="book_ride.php" method="POST">
+
+    <input type="hidden" name="pickup_lat" id="pickup_lat">
+    <input type="hidden" name="pickup_lng" id="pickup_lng">
+    <input type="hidden" name="dropoff_lat" id="dropoff_lat">
+    <input type="hidden" name="dropoff_lng" id="dropoff_lng">
+
+    <button type="submit">Book Ride</button>
+</form>
+
+<script>
+let map = L.map('map').setView([14.6507, 121.0490], 13);
+
+// OpenStreetMap tiles (FREE)
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+let pickupMarker, dropoffMarker;
+
+map.on('click', function(e) {
+
+    if (!pickupMarker) {
+        pickupMarker = L.marker(e.latlng).addTo(map)
+            .bindPopup("Pickup").openPopup();
+
+        document.getElementById("pickup_lat").value = e.latlng.lat;
+        document.getElementById("pickup_lng").value = e.latlng.lng;
+
+    } else if (!dropoffMarker) {
+        dropoffMarker = L.marker(e.latlng).addTo(map)
+            .bindPopup("Dropoff").openPopup();
+
+        document.getElementById("dropoff_lat").value = e.latlng.lat;
+        document.getElementById("dropoff_lng").value = e.latlng.lng;
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<form action="register.php" method="POST">
+
+<h2>User Registration</h2>
+
+First Name: <input type="text" name="firstname" required><br><br>
+Last Name: <input type="text" name="lastname" required><br><br>
+Email: <input type="email" name="email" required><br><br>
+Birthday: <input type="date" name="birthday" required><br><br>
+
+Gender:
+<select name="gender">
+    <option>Male</option>
+    <option>Female</option>
+</select><br><br>
+
+Contact No: <input type="text" name="contactno" required><br><br>
+Address: <input type="text" name="address" required><br><br>
+
+Password: <input type="password" name="password" required><br><br>
+Confirm Password: <input type="password" name="cpassword" required><br>
+
+<p style="color:red;" id="error"></p>
+
+<button type="submit">Register</button>
+
+</form>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+if(params.get("error")){
+    document.getElementById("error").innerText = params.get("error");
+}
+</script>
